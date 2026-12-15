@@ -1,0 +1,392 @@
+{
+  "model": "convnext-tiny-mil-epoch8",
+  "synthetic": true,
+  "targets": [
+    "ACL",
+    "MCL",
+    "Medial Meniscus",
+    "Lateral Meniscus",
+    "Medial OA",
+    "Lateral OA",
+    "PF OA",
+    "Effusion",
+    "Synovitis",
+    "Baker's",
+    "Contusion",
+    "Fracture"
+  ],
+  "validation": [
+    {
+      "known": 586,
+      "positives": 181,
+      "auc": 0.830871018347998
+    },
+    {
+      "known": 584,
+      "positives": 121,
+      "auc": 0.7665601627902826
+    },
+    {
+      "known": 605,
+      "positives": 370,
+      "auc": 0.8377228292121909
+    },
+    {
+      "known": 580,
+      "positives": 172,
+      "auc": 0.7879759461924305
+    },
+    {
+      "known": 476,
+      "positives": 246,
+      "auc": 0.9090844821491694
+    },
+    {
+      "known": 430,
+      "positives": 174,
+      "auc": 0.8711386494252874
+    },
+    {
+      "known": 525,
+      "positives": 304,
+      "auc": 0.8935311979042629
+    },
+    {
+      "known": 569,
+      "positives": 381,
+      "auc": 0.8673842631373206
+    },
+    {
+      "known": 99,
+      "positives": 86,
+      "auc": 0.8264758497316637
+    },
+    {
+      "known": 331,
+      "positives": 155,
+      "auc": 0.8653958944281525
+    },
+    {
+      "known": 507,
+      "positives": 188,
+      "auc": 0.8214500100046689
+    },
+    {
+      "known": 271,
+      "positives": 46,
+      "auc": 0.8983574879227053
+    }
+  ],
+  "examples": {
+    "sagittal": [
+      {
+        "score": 0.017055,
+        "plane": "sagittal",
+        "slice": 3
+      },
+      {
+        "score": 0.502018,
+        "plane": "sagittal",
+        "slice": 7
+      },
+      {
+        "score": 0.364816,
+        "plane": "sagittal",
+        "slice": 7
+      },
+      {
+        "score": 0.105742,
+        "plane": "sagittal",
+        "slice": 6
+      },
+      {
+        "score": 0.186177,
+        "plane": "sagittal",
+        "slice": 4
+      },
+      {
+        "score": 0.063601,
+        "plane": "sagittal",
+        "slice": 2
+      },
+      {
+        "score": 0.241222,
+        "plane": "sagittal",
+        "slice": 6
+      },
+      {
+        "score": 0.022486,
+        "plane": "sagittal",
+        "slice": 7
+      },
+      {
+        "score": 0.240421,
+        "plane": "sagittal",
+        "slice": 7
+      },
+      {
+        "score": 0.038206,
+        "plane": "sagittal",
+        "slice": 7
+      },
+      {
+        "score": 0.348743,
+        "plane": "sagittal",
+        "slice": 7
+      },
+      {
+        "score": 0.033302,
+        "plane": "sagittal",
+        "slice": 3
+      }
+    ],
+    "coronal": [
+      {
+        "score": 0.323734,
+        "plane": "coronal",
+        "slice": 7
+      },
+      {
+        "score": 0.297037,
+        "plane": "coronal",
+        "slice": 5
+      },
+      {
+        "score": 0.257165,
+        "plane": "coronal",
+        "slice": 3
+      },
+      {
+        "score": 0.185357,
+        "plane": "coronal",
+        "slice": 7
+      },
+      {
+        "score": 0.230023,
+        "plane": "coronal",
+        "slice": 5
+      },
+      {
+        "score": 0.189972,
+        "plane": "coronal",
+        "slice": 5
+      },
+      {
+        "score": 0.59998,
+        "plane": "coronal",
+        "slice": 7
+      },
+      {
+        "score": 0.052844,
+        "plane": "coronal",
+        "slice": 7
+      },
+      {
+        "score": 0.653849,
+        "plane": "coronal",
+        "slice": 5
+      },
+      {
+        "score": 0.038383,
+        "plane": "coronal",
+        "slice": 5
+      },
+      {
+        "score": 0.513169,
+        "plane": "coronal",
+        "slice": 7
+      },
+      {
+        "score": 0.135195,
+        "plane": "coronal",
+        "slice": 7
+      }
+    ],
+    "axial": [
+      {
+        "score": 0.871143,
+        "plane": "axial",
+        "slice": 5
+      },
+      {
+        "score": 0.359073,
+        "plane": "axial",
+        "slice": 6
+      },
+      {
+        "score": 0.077535,
+        "plane": "axial",
+        "slice": 5
+      },
+      {
+        "score": 0.139819,
+        "plane": "axial",
+        "slice": 2
+      },
+      {
+        "score": 0.133932,
+        "plane": "axial",
+        "slice": 7
+      },
+      {
+        "score": 0.358678,
+        "plane": "axial",
+        "slice": 7
+      },
+      {
+        "score": 0.127718,
+        "plane": "axial",
+        "slice": 4
+      },
+      {
+        "score": 0.92974,
+        "plane": "axial",
+        "slice": 5
+      },
+      {
+        "score": 0.400339,
+        "plane": "axial",
+        "slice": 5
+      },
+      {
+        "score": 0.532356,
+        "plane": "axial",
+        "slice": 5
+      },
+      {
+        "score": 0.092036,
+        "plane": "axial",
+        "slice": 5
+      },
+      {
+        "score": 0.846627,
+        "plane": "axial",
+        "slice": 7
+      }
+    ],
+    "single": [
+      {
+        "score": 0.224283,
+        "plane": "single",
+        "slice": 4
+      },
+      {
+        "score": 0.154305,
+        "plane": "single",
+        "slice": 5
+      },
+      {
+        "score": 0.152577,
+        "plane": "single",
+        "slice": 4
+      },
+      {
+        "score": 0.031046,
+        "plane": "single",
+        "slice": 5
+      },
+      {
+        "score": 0.119325,
+        "plane": "single",
+        "slice": 4
+      },
+      {
+        "score": 0.082203,
+        "plane": "single",
+        "slice": 4
+      },
+      {
+        "score": 0.127919,
+        "plane": "single",
+        "slice": 4
+      },
+      {
+        "score": 0.339257,
+        "plane": "single",
+        "slice": 4
+      },
+      {
+        "score": 0.523375,
+        "plane": "single",
+        "slice": 4
+      },
+      {
+        "score": 0.182185,
+        "plane": "single",
+        "slice": 4
+      },
+      {
+        "score": 0.261589,
+        "plane": "single",
+        "slice": 4
+      },
+      {
+        "score": 0.412367,
+        "plane": "single",
+        "slice": 4
+      }
+    ],
+    "all": [
+      {
+        "score": 0.322876,
+        "plane": "coronal",
+        "slice": 7
+      },
+      {
+        "score": 0.369485,
+        "plane": "axial",
+        "slice": 6
+      },
+      {
+        "score": 0.181667,
+        "plane": "axial",
+        "slice": 5
+      },
+      {
+        "score": 0.138396,
+        "plane": "axial",
+        "slice": 2
+      },
+      {
+        "score": 0.169448,
+        "plane": "axial",
+        "slice": 7
+      },
+      {
+        "score": 0.191149,
+        "plane": "axial",
+        "slice": 7
+      },
+      {
+        "score": 0.230815,
+        "plane": "axial",
+        "slice": 4
+      },
+      {
+        "score": 0.556717,
+        "plane": "axial",
+        "slice": 5
+      },
+      {
+        "score": 0.356176,
+        "plane": "axial",
+        "slice": 5
+      },
+      {
+        "score": 0.228521,
+        "plane": "axial",
+        "slice": 5
+      },
+      {
+        "score": 0.206245,
+        "plane": "axial",
+        "slice": 5
+      },
+      {
+        "score": 0.287157,
+        "plane": "axial",
+        "slice": 7
+      }
+    ]
+  }
+}
