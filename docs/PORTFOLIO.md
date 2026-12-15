@@ -1,5 +1,7 @@
 # Portfolio release and short demo
 
+[Try the interactive viewer](https://owaiskhan3320.github.io/knee-mri-research-explorer/) with two AI-generated samples and model scores computed offline. [Viewer methods](VIEWER.md).
+
 Source repository: https://github.com/Owaiskhan3320/knee-mri-research-explorer. This source release contains code, documentation and generated-data media; weights and real studies remain private. No paid API or public inference hosting is configured.
 
 ## What this project demonstrates

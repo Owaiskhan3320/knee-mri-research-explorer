@@ -6,6 +6,10 @@ Owais Khan's project trained the selected ConvNeXt-Tiny attention-MIL model usin
 
 The deployed checkpoint is the project's epoch-8 model, confirmed public macro ROC AUC **0.833**. Public Raptor/S6 models and the separate 0.950 reproduction are not part of this application's model.
 
+## Interactive viewer
+
+The [static viewer](docs/VIEWER.md) uses four AI-generated image sheets, score examples computed locally on those sheets, and the public aggregate evaluation. AI assisted the viewer implementation. The Inter font is bundled from Fontsource under the [SIL Open Font License](site/assets/OFL.txt).
+
 ## MRI data
 
 - [RSNA Knee Abnormality Detection](https://www.kaggle.com/competitions/rsna-knee-abnormality-detection): competition MRI data, series descriptors and expert annotations, supplied by RSNA and contributing institutions.

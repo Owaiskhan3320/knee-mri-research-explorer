@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#0b1119">
+  <title>Knee MRI Explorer · Owais Khan</title>
+  <meta name="description" content="Browse simulated knee MRI slices, compare 12 precomputed ConvNeXt-Tiny scores and explore Owais Khan’s RSNA Kaggle results.">
+  <link rel="icon" href="mark.svg">
+  <link rel="preload" href="assets/inter.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/sagittal.webp" as="image">
+  <link rel="stylesheet" href="style.css">
+  <script defer src="viewer.js"></script>
+</head>
+<body>
+<header><div class="wrap top">
+  <a class="brand" href="#viewer"><img src="mark.svg" width="34" height="34" alt="">Knee MRI Explorer</a>
+  <nav aria-label="Main">
+    <a href="#viewer" id="viewLink"><i data-i="panels"></i>Study viewer</a>
+    <a href="#results" id="resultLink"><i data-i="chart"></i>Model &amp; results</a>
+  </nav>
+  <a class="github" href="https://github.com/Owaiskhan3320/knee-mri-research-explorer" target="_blank" rel="noopener" aria-label="View source on GitHub"><i data-i="github"></i><span>GitHub</span><i data-i="out"></i></a>
+</div></header>
+<main class="wrap">
+  <noscript>Enable JavaScript to explore the sample images and scores.</noscript>
+  <p id="loading" role="status">Loading sample studies…</p>
+  <section id="viewer" hidden aria-label="Study viewer">
+    <div class="toolbar">
+      <div class="study">
+        <h1><label class="pick"><span id="studyName">Sample study 01</span><i data-i="down"></i>
+          <select id="sample" aria-label="Select sample study">
+            <option value="multi">Sample study 01 · Three planes</option>
+            <option value="single">Sample study 02 · Sagittal only</option>
+          </select>
+        </label></h1>
+        <span class="tag"><i data-i="spark"></i>Synthetic</span>
+        <span id="counts">3 planes · 24 slices</span>
+      </div>
+      <div class="actions">
+        <button id="help" title="How to use"><i data-i="help"></i>How to use</button>
+        <button id="export" class="outlined" title="Download the selected scores as CSV"><i data-i="download"></i>Export scores</button>
+      </div>
+    </div>
+    <div class="layout">
+      <div class="panel scanner" id="scanner">
+        <div class="tools">
+          <div id="planes" role="group" aria-label="Viewing plane"></div>
+          <div class="adjust">
+            <button id="brightness" title="Adjust brightness" aria-label="Adjust brightness" aria-expanded="false"><i data-i="sun"></i></button>
+            <div id="light" hidden><label for="level">Brightness</label><input type="range" id="level" min="50" max="170" value="100"><button id="normal">Reset</button></div>
+            <button id="zoom" title="Toggle zoom" aria-label="Toggle zoom" aria-pressed="false"><i data-i="zoom"></i></button>
+            <button id="expand" title="Expand viewer" aria-label="Expand viewer" aria-pressed="false"><i data-i="expand"></i></button>
+          </div>
+        </div>
+        <div class="screen" id="screen" tabindex="0" aria-label="Slice viewer. Use left and right arrow keys to move through images.">
+          <div id="scan" class="tile" role="img"></div>
+          <span class="hud upper" id="planeLabel"></span>
+          <span class="hud lower" id="sliceLabel"></span>
+          <span class="hud zoomLabel" id="factor">1.0×</span>
+          <div class="ruler" aria-hidden="true"></div>
+          <span id="peakLabel" hidden></span>
+        </div>
+        <div class="strip" id="strip" aria-label="Slice thumbnails"></div>
+        <div class="controls">
+          <button id="play" aria-label="Play slices" title="Play slices"><i data-i="play"></i></button>
+          <button id="prev" aria-label="Previous slice" title="Previous slice (←)"><i data-i="left"></i></button>
+          <input type="range" min="1" max="8" value="4" id="position" aria-label="Slice number">
+          <button id="next" aria-label="Next slice" title="Next slice (→)"><i data-i="right"></i></button>
+          <output id="counter" for="position"></output>
+        </div>
+      </div>
+      <section class="panel predictions" aria-label="Precomputed model scores">
+        <div class="scoreHeader">
+          <h2>Model scores<button id="about" title="About model scores" aria-label="About model scores"><i data-i="info"></i></button></h2>
+          <label class="pick sort"><i data-i="sort"></i><span id="orderLabel">Highest first</span><i data-i="down"></i>
+            <select id="order" aria-label="Sort findings"><option value="high">Highest first</option><option value="alpha">A to Z</option><option value="standard">Model order</option></select>
+          </label>
+        </div>
+        <div class="scope" id="scope" role="group" aria-label="Which planes to score">
+          <button id="all" aria-pressed="true">All planes</button>
+          <button id="current" aria-pressed="false">Current plane</button>
+        </div>
+        <div id="singleMessage" hidden>Sagittal plane only</div>
+        <div id="rows"></div>
+        <div class="hint"><i data-i="pointer"></i><span>Select a finding to see its highest-weighted slices.</span></div>
+      </section>
+    </div>
+    <div class="notice"><i data-i="info"></i><span>AI-generated images and precomputed scores for demonstration only. No patient data or clinical conclusions.</span></div>
+  </section>
+  <section id="results" hidden aria-label="Model and results">
+    <div class="toolbar"><h1>Model &amp; results</h1><a class="outlined" href="https://www.kaggle.com/code/owaiskhan15/knee-convnext-verified-inference?scriptVersionId=360716321" target="_blank" rel="noopener">Kaggle notebook<i data-i="out"></i></a></div>
+    <div class="summary panel">
+      <div><span>Kaggle · Public AUC</span><strong>0.833</strong></div>
+      <div><span>Kaggle · Private AUC</span><strong>0.824</strong></div>
+      <div><span>Training studies</span><strong>3,655</strong></div>
+      <div><span>Findings per study</span><strong>12</strong></div>
+    </div>
+    <div class="resultGrid">
+      <section class="panel explanation">
+        <h2>From MRI slices to 12 scores</h2>
+        <p>A knee MRI can show several injuries at once. The RSNA challenge asked for a separate score for each possible finding, using images from the whole exam.</p>
+        <h3>Training from radiology reports</h3>
+        <p>I fine-tuned a ConvNeXt-Tiny image model using published labels extracted from reports. Findings marked unknown were excluded from the loss so the model would not learn to treat missing information as a negative result.</p>
+        <h3>Combining multiple views</h3>
+        <p>The model reads three adjacent slices at a time. Gated attention weights these groups separately for each finding. Missing views are masked. The model needs only images at prediction time.</p>
+        <h3>Testing the local app</h3>
+        <p>I replayed three studies (464 DICOM files) on Windows and Linux. The processed pixels matched exactly and all scores agreed with the Kaggle CPU reference within 0.000001.</p>
+        <a href="https://github.com/Owaiskhan3320/knee-mri-research-explorer/tree/main/training" target="_blank" rel="noopener">Training code &amp; credits <i data-i="out"></i></a>
+      </section>
+      <section class="panel evaluation">
+        <h2>Validation by finding</h2>
+        <p>637 studies with report-derived labels · Macro AUC 0.848</p>
+        <table><thead><tr><th>Finding</th><th>Positive</th><th>Negative</th><th>AUC</th></tr></thead><tbody id="metrics"></tbody></table>
+        <p>AUC measures how well the model ranks positive cases above negative ones. Macro AUC averages the 12 results. Only known labels count here. Kaggle used separate test studies.</p>
+      </section>
+    </div>
+  </section>
+</main>
+<footer class="wrap"><span>Owais Khan <b>·</b> RSNA Knee Abnormality Detection</span><a href="https://www.kaggle.com/competitions/rsna-knee-abnormality-detection/overview" target="_blank" rel="noopener">Competition <i data-i="out"></i></a></footer>
+<dialog id="dialog" aria-labelledby="dialogTitle">
+  <div class="dialogHead"><h2 id="dialogTitle"></h2><button id="close" aria-label="Close"><i data-i="close"></i></button></div>
+  <div id="dialogBody"></div>
+</dialog>
+</body>
+</html>

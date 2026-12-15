@@ -1,5 +1,9 @@
 # Knee MRI Research Explorer
 
+**[Open the interactive demo](https://owaiskhan3320.github.io/knee-mri-research-explorer/)** · [Model & results](https://owaiskhan3320.github.io/knee-mri-research-explorer/#results)
+
+Browse two synthetic examples, compare scores across MRI views, and select a finding to see which three slices received the most weight. The demo uses precomputed outputs from the trained model. [How the samples were made](docs/VIEWER.md).
+
 A model that predicts 12 knee MRI findings from RSNA competition scans, with a local app that runs the same model on CPU.
 
 - **What I built:** a training and evaluation pipeline, weak-label analysis, and a local image viewer with model scores.
